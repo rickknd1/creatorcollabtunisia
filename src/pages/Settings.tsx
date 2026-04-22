@@ -28,6 +28,8 @@ import {
   Shield,
 } from "lucide-react";
 import { clsx } from "clsx";
+import { useRole } from "../utils/role";
+import { Repeat } from "lucide-react";
 import AppShell from "../components/ui/AppShell";
 import TopBar from "../components/ui/TopBar";
 import Avatar from "../components/ui/Avatar";
@@ -288,6 +290,8 @@ export default function SettingsPage() {
           />
         </Section>
 
+        <RoleSwitcherSection />
+
         {/* Se déconnecter */}
         <section className="px-4 mt-8">
           <button
@@ -317,6 +321,55 @@ export default function SettingsPage() {
         )}
       </AnimatePresence>
     </AppShell>
+  );
+}
+
+function RoleSwitcherSection() {
+  const nav = useNavigate();
+  const [role, setRoleFn] = useRole();
+  const isBrand = role === "brand";
+  function swap() {
+    const next = isBrand ? "creator" : "brand";
+    setRoleFn(next);
+    nav(next === "brand" ? "/brand" : "/home");
+  }
+  return (
+    <section className="px-4 mt-6">
+      <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">
+        Mode démo
+      </h3>
+      <div
+        className={clsx(
+          "rounded-3xl p-5 shadow-card",
+          isBrand ? "bg-primary text-white" : "bg-accent text-white"
+        )}
+      >
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center">
+            <Repeat className="w-5 h-5" />
+          </div>
+          <div className="flex-1">
+            <p className="text-xs opacity-80 font-semibold uppercase tracking-wide">
+              Interface active
+            </p>
+            <p className="font-display font-bold text-lg">
+              {isBrand ? "🏢 Entreprise / Marque" : "✨ Créateur"}
+            </p>
+          </div>
+        </div>
+        <p className="text-sm opacity-90 mb-4">
+          {isBrand
+            ? "Dashboard marque · Talent Spotlight · Grants · Certification · 49 TND/mois"
+            : "Matching IA · Opportunités · Wallet · Academy · Premium 9.99 TND/mois"}
+        </p>
+        <button
+          onClick={swap}
+          className="w-full bg-white text-slate-900 rounded-full py-3 font-semibold text-sm hover:bg-white/90 active:scale-[0.99] transition"
+        >
+          Basculer vers {isBrand ? "✨ Créateur" : "🏢 Entreprise"}
+        </button>
+      </div>
+    </section>
   );
 }
 

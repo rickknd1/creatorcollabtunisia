@@ -15,6 +15,7 @@ import {
 import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";
 import { categories } from "../data/mockData";
+import { setRole as persistRole } from "../utils/role";
 
 type Role = "creator" | "brand" | null;
 
@@ -121,7 +122,8 @@ export default function SignupPage() {
 
   function verify() {
     if (!otpComplete) return;
-    nav("/home");
+    if (role) persistRole(role);
+    nav(role === "brand" ? "/brand" : "/home");
   }
 
   const timerLabel = `0:${timer.toString().padStart(2, "0")}`;

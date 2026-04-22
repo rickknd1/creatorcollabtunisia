@@ -25,6 +25,8 @@ import TopBar from "../components/ui/TopBar";
 import Avatar from "../components/ui/Avatar";
 import Button from "../components/ui/Button";
 import { currentUser } from "../data/mockData";
+import { useRole } from "../utils/role";
+import { BadgeCheck, Sparkles as SparklesIcon, LayoutDashboard, BarChart3 } from "lucide-react";
 
 function formatFollowers(n: number) {
   if (n >= 1000) return (n / 1000).toFixed(1).replace(".0", "") + "k";
@@ -39,6 +41,7 @@ const reliabilityBars = [
 
 export default function MyProfilePage() {
   const navigate = useNavigate();
+  const [role] = useRole();
 
   const handleLogout = () => {
     if (confirm("Tu veux vraiment te déconnecter ?")) {
@@ -270,48 +273,95 @@ export default function MyProfilePage() {
       </Section>
 
       {/* Menu liste */}
-      <Section title="Mon espace" delay={0.38}>
+      <Section title={role === "brand" ? "Mon espace marque" : "Mon espace"} delay={0.38}>
         <div className="space-y-2">
-          <MenuItem
-            to="/opportunities"
-            icon={<ClipboardList className="w-5 h-5" />}
-            emoji="🎯"
-            label="Opportunités publiées"
-            sub="2 ouvertes"
-            tone="primary"
-          />
-          <MenuItem
-            to="/premium"
-            icon={<Gem className="w-5 h-5" />}
-            emoji="💎"
-            label="Passer Premium"
-            sub="Débloque les supers outils"
-            tone="accent"
-          />
-          <MenuItem
-            to="/grants"
-            icon={<Trophy className="w-5 h-5" />}
-            emoji="🏆"
-            label="Creator Grants"
-            sub="3 ouverts à candidature"
-            tone="amber"
-          />
-          <MenuItem
-            to="/academy"
-            icon={<GraduationCap className="w-5 h-5" />}
-            emoji="🎓"
-            label="Mon Academy"
-            sub="60% complété"
-            tone="violet"
-          />
-          <MenuItem
-            to="/notifications"
-            icon={<Bell className="w-5 h-5" />}
-            emoji="📩"
-            label="Notifications"
-            sub="2 non lues"
-            tone="primary"
-          />
+          {role === "brand" ? (
+            <>
+              <MenuItem
+                to="/brand"
+                icon={<LayoutDashboard className="w-5 h-5" />}
+                emoji="🏢"
+                label="Dashboard marque"
+                sub="Plan Entreprise Support · 49 TND/mois"
+                tone="primary"
+              />
+              <MenuItem
+                to="/brand/spotlight"
+                icon={<SparklesIcon className="w-5 h-5" />}
+                emoji="✨"
+                label="Talent Spotlight"
+                sub="Découvre les créateurs authentiques"
+                tone="accent"
+              />
+              <MenuItem
+                to="/grants"
+                icon={<Trophy className="w-5 h-5" />}
+                emoji="🏆"
+                label="Mes Creator Grants"
+                sub="2 actifs · 47 candidatures"
+                tone="amber"
+              />
+              <MenuItem
+                to="/brand/impact"
+                icon={<BarChart3 className="w-5 h-5" />}
+                emoji="📊"
+                label="Dashboard Impact RSE"
+                sub="128 créateurs soutenus"
+                tone="violet"
+              />
+              <MenuItem
+                to="/certification"
+                icon={<BadgeCheck className="w-5 h-5" />}
+                emoji="🎖"
+                label="Badge Soutien Écosystème"
+                sub="299 TND/an · certification officielle"
+                tone="primary"
+              />
+            </>
+          ) : (
+            <>
+              <MenuItem
+                to="/opportunities"
+                icon={<ClipboardList className="w-5 h-5" />}
+                emoji="🎯"
+                label="Opportunités publiées"
+                sub="2 ouvertes"
+                tone="primary"
+              />
+              <MenuItem
+                to="/premium"
+                icon={<Gem className="w-5 h-5" />}
+                emoji="💎"
+                label="Passer Premium"
+                sub="9.99 TND/mois · matching illimité"
+                tone="accent"
+              />
+              <MenuItem
+                to="/grants"
+                icon={<Trophy className="w-5 h-5" />}
+                emoji="🏆"
+                label="Creator Grants"
+                sub="3 ouverts à candidature"
+                tone="amber"
+              />
+              <MenuItem
+                to="/academy"
+                icon={<GraduationCap className="w-5 h-5" />}
+                emoji="🎓"
+                label="Mon Academy"
+                sub="60% complété"
+                tone="violet"
+              />
+              <MenuItem
+                to="/notifications"
+                icon={<Bell className="w-5 h-5" />}
+                emoji="📩"
+                label="Notifications"
+                sub="2 non lues"
+                tone="primary"
+              />
+            </>
+          )}
           <button
             onClick={handleLogout}
             className="w-full card flex items-center justify-between py-4 text-left active:scale-[0.99] transition hover:bg-accent/5"

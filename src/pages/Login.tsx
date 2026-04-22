@@ -5,6 +5,7 @@ import { Eye, EyeOff, Mail, Phone, Lock, Apple, ArrowRight } from "lucide-react"
 import Logo from "../components/ui/Logo";
 import TopBar from "../components/ui/TopBar";
 import Button from "../components/ui/Button";
+import { setRole as persistRole } from "../utils/role";
 
 function detectIdentifier(value: string): "email" | "phone" | "empty" {
   if (!value.trim()) return "empty";
@@ -41,6 +42,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loginRole, setLoginRole] = useState<"creator" | "brand">("creator");
 
   const kind = useMemo(() => detectIdentifier(identifier), [identifier]);
   const canSubmit = identifier.trim().length > 3 && password.length >= 4;
@@ -51,7 +53,8 @@ export default function LoginPage() {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      nav("/home");
+      persistRole(loginRole);
+      nav(loginRole === "brand" ? "/brand" : "/home");
     }, 500);
   }
 
@@ -77,7 +80,37 @@ export default function LoginPage() {
             Connecte-toi pour retrouver tes collabs
           </p>
 
-          <form onSubmit={handleSubmit} className="w-full mt-8 space-y-4">
+          <div className="w-full mt-6">
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 text-center">
+              Je me connecte en tant que
+            </p>
+            <div className="grid grid-cols-2 gap-2 bg-white rounded-full p-1 border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setLoginRole("creator")}
+                className={`py-2.5 rounded-full text-sm font-semibold transition ${
+                  loginRole === "creator"
+                    ? "bg-accent text-white shadow-pop"
+                    : "text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                ✨ Créateur
+              </button>
+              <button
+                type="button"
+                onClick={() => setLoginRole("brand")}
+                className={`py-2.5 rounded-full text-sm font-semibold transition ${
+                  loginRole === "brand"
+                    ? "bg-primary text-white shadow-pop"
+                    : "text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                🏢 Entreprise
+              </button>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="w-full mt-5 space-y-4">
             <div className="relative">
               <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
                 {kind === "phone" ? (

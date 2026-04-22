@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useRole } from "../utils/role";
 import {
   Bell,
   Search,
@@ -40,6 +42,10 @@ const fadeUp = {
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const [role] = useRole();
+  useEffect(() => {
+    if (role === "brand") navigate("/brand", { replace: true });
+  }, [role, navigate]);
   const unreadCount = notifications.filter((n) => !n.read).length;
   const heroCreator = creators[0];
   const hotOpps = opportunities.slice(0, 2);
